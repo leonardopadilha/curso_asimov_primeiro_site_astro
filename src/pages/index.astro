@@ -2,6 +2,8 @@
 // Artools Precision Pen — Landing Page
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ButtonPrimary from '../components/ButtonPrimary.astro';
+import ButtonSecondary from '../components/ButtonSecondary.astro';
 ---
 
 <!DOCTYPE html>
@@ -219,13 +221,8 @@ import Footer from '../components/Footer.astro';
                     </p>
 
                     <div class="flex flex-wrap gap-4 reveal-up delay-700">
-                        <button class="group relative px-8 py-4 bg-stone-900 text-white rounded-full overflow-hidden shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
-                            <span class="relative z-10 text-sm font-medium tracking-wide">Comprar Agora</span>
-                        </button>
-                        <button class="group px-8 py-4 bg-white text-stone-900 rounded-full shadow-md hover:shadow-lg border border-transparent hover:border-stone-200 transition-all hover:-translate-y-1 flex items-center gap-2">
-                            <span class="text-sm font-medium tracking-wide">Explorar</span>
-                            <iconify-icon icon="solar:arrow-down-linear" class="group-hover:translate-y-0.5 transition-transform"></iconify-icon>
-                        </button>
+                        <ButtonPrimary label="Comprar Agora" />
+                        <ButtonSecondary label="Explorar" />
                     </div>
                 </div>
             </div>

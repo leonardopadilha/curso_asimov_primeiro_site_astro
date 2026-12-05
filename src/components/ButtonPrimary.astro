@@ -1,0 +1,11 @@
+---
+interface Props {
+    label: string;
+    href?: string;
+}
+const { label, href = '#' } = Astro.props;
+---
+
+<a href={href} class="group relative px-8 py-4 bg-stone-900 text-white rounded-full overflow-hidden shadow-lg hover:shadow-xl transition-all hover:-translate-y-1 inline-block">
+    <span class="relative z-10 text-sm font-medium tracking-wide">{label}</span>
+</a>
