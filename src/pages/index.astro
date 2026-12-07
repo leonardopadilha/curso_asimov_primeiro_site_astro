@@ -19,7 +19,7 @@ import FlashlightCard from '../components/FlashlightCard.astro';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Pinyon+Script&display=swap"
         rel="stylesheet">
 
     <!-- Tailwind config MUST be defined before the CDN loads -->
@@ -186,6 +186,34 @@ import FlashlightCard from '../components/FlashlightCard.astro';
 
         .animate-float {
             animation: float 6s ease-in-out infinite;
+        }
+
+        .marquee-outer {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            white-space: nowrap;
+            animation: marquee 50s linear infinite;
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            color: white;
+        }
+
+        .marquee-track .sep {
+            color: #44403c;
+            font-family: sans-serif;
+            font-size: 0.8em;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
         }
     </style>
 </head>
@@ -372,6 +400,40 @@ import FlashlightCard from '../components/FlashlightCard.astro';
         </div>
 
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-stone-200/50 rounded-full blur-3xl -z-10 animate-pulse pointer-events-none mix-blend-multiply"></div>
+    </section>
+
+    <!-- MARQUEE SECTION -->
+    <section class="bg-black py-0 overflow-hidden border-t border-stone-900">
+        <div class="marquee-outer">
+            <div class="marquee-track">
+                <span>Precisão</span><span class="sep">✦</span>
+                <span>Fluxo</span><span class="sep">✦</span>
+                <span>Elegância</span><span class="sep">✦</span>
+                <span>Artesanato</span><span class="sep">✦</span>
+                <span>Traço Perfeito</span><span class="sep">✦</span>
+                <span>Manufatura Suíça</span><span class="sep">✦</span>
+                <span>Silêncio</span><span class="sep">✦</span>
+                <span>Luxo</span><span class="sep">✦</span>
+                <span>Arte</span><span class="sep">✦</span>
+                <span>Sofisticação</span><span class="sep">✦</span>
+                <span>Perfeição</span><span class="sep">✦</span>
+                <span>Design</span><span class="sep">✦</span>
+
+                <!-- duplicata para loop contínuo -->
+                <span>Precisão</span><span class="sep">✦</span>
+                <span>Fluxo</span><span class="sep">✦</span>
+                <span>Elegância</span><span class="sep">✦</span>
+                <span>Artesanato</span><span class="sep">✦</span>
+                <span>Traço Perfeito</span><span class="sep">✦</span>
+                <span>Manufatura Suíça</span><span class="sep">✦</span>
+                <span>Silêncio</span><span class="sep">✦</span>
+                <span>Luxo</span><span class="sep">✦</span>
+                <span>Arte</span><span class="sep">✦</span>
+                <span>Sofisticação</span><span class="sep">✦</span>
+                <span>Perfeição</span><span class="sep">✦</span>
+                <span>Design</span><span class="sep">✦</span>
+            </div>
+        </div>
     </section>
 
     <!-- CINEMATIC SHOWCASE (GLOW EFFECT) -->
