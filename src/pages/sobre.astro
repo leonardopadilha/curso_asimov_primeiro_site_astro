@@ -1,0 +1,114 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ButtonPrimary from '../components/ButtonPrimary.astro';
+
+import imgPro       from '../assets/products/precision_ceramic_white.png';
+import imgSignature from '../assets/products/brass_heritage_signature.png';
+import imgCarbon    from '../assets/products/carbon_fiber_speedliner.png';
+import imgObsidian  from '../assets/products/obsidian_matte_black.webp';
+import imgIvory     from '../assets/products/minimalist_matte_slate.png';
+import imgNoir      from '../assets/products/midnight_gold_executive.png';
+import imgAlpine    from '../assets/products/lunar_silver_monolith.webp';
+import imgCopper    from '../assets/products/bronze_artisan_special.png';
+import imgGhost     from '../assets/products/titanium_stealth_minimalist.png';
+
+const products = [
+    { serie: 'Precision Series', name: 'Precision Ceramic White',      desc: 'Cerâmica técnica com acabamento glacial. Uma raridade que redefine o branco.',       img: imgPro },
+    { serie: 'Signature Series', name: 'Brass Heritage Signature',     desc: 'Latão envelhecido com pátina única. Nenhuma caneta igual à outra.',                  img: imgSignature },
+    { serie: 'Carbon Series',    name: 'Carbon Fiber Speedliner',      desc: 'Fibra de carbono aeronáutica. Mais leve que o pensamento, mais forte que o aço.',    img: imgCarbon },
+    { serie: 'Obsidian Series',  name: 'Obsidian Matte Black',         desc: 'Acabamento obsidian matte. Absorve a luz, concentra a precisão.',                    img: imgObsidian },
+    { serie: 'Slate Series',     name: 'Minimalist Matte Slate',       desc: 'Ardósia fosca com acabamento suíço de 5 eixos. O minimalismo em estado puro.',       img: imgIvory },
+    { serie: 'Executive Series', name: 'Midnight Gold Executive',      desc: 'Ouro meia-noite sobre alumínio aeroespacial. Feita para quem toma decisões.',        img: imgNoir },
+    { serie: 'Lunar Series',     name: 'Lunar Silver Monolith',        desc: 'Liga de prata com tratamento criogênico. Fria ao toque, imbatível na escrita.',      img: imgAlpine },
+    { serie: 'Artisan Series',   name: 'Bronze Artisan Special',       desc: 'Bronze fundido artesanalmente. Cada exemplar carrega a marca única do seu criador.', img: imgCopper },
+    { serie: 'Stealth Series',   name: 'Titanium Stealth Minimalist',  desc: 'Titânio aeroespacial grau 5. Invisível ao olhar, inconfundível no traço.',           img: imgGhost },
+];
+---
+
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Catálogo | Artools Precision Pen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script is:inline>
+        tailwind = { config: {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4',
+                            300: '#d6d3d1', 400: '#a8a29e', 500: '#78716c',
+                            600: '#57534e', 700: '#44403c', 800: '#292524',
+                            900: '#1c1917',
+                        },
+                    },
+                }
+            }
+        } };
+    </script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #EAEAE5;
+            color: #1C1917;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <Header />
+
+    <main class="max-w-[1440px] mx-auto px-6 md:px-24 pt-32 pb-24">
+
+        <div class="mb-16 text-left">
+            <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mb-4 block">Coleção 2026</span>
+            <h1 class="font-display text-5xl md:text-7xl font-medium tracking-tight text-stone-900 leading-none">
+                Catálogo<br>
+                <span class="text-stone-400">de Produtos</span>
+            </h1>
+            <p class="mt-6 text-lg text-stone-500 font-light max-w-xl leading-relaxed">
+                Cada caneta é uma escolha. Materiais raros, acabamentos únicos e uma precisão que só quem escreve de verdade consegue sentir.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-300">
+            {products.map((p) => (
+                <div class="bg-[#EAEAE5] flex flex-col group">
+                    <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+                        <img src={p.img.src} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div class="p-6 flex flex-col gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-stone-400">{p.serie}</span>
+                            <h2 class="font-display text-xl font-medium text-stone-900 mt-1">{p.name}</h2>
+                            <p class="text-xs text-stone-500 font-light leading-relaxed mt-2">{p.desc}</p>
+                        </div>
+                        <ButtonPrimary label="Avise-me" icon="solar:bell-linear" />
+                    </div>
+                </div>
+            ))}
+        </div>
+
+    </main>
+
+    <Footer />
+
+</body>
+</html>

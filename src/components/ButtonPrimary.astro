@@ -2,10 +2,12 @@
 interface Props {
     label: string;
     href?: string;
+    icon?: string;
 }
-const { label, href = '#' } = Astro.props;
+const { label, href = '#', icon } = Astro.props;
 ---
 
-<a href={href} class="group relative px-8 py-4 bg-stone-900 text-white rounded-lg overflow-hidden transition-all hover:-translate-y-1 inline-block">
+<a href={href} class="group relative px-8 py-4 bg-stone-900 text-white rounded-lg overflow-hidden transition-all hover:-translate-y-1 inline-flex items-center justify-center gap-2">
+    {icon && <iconify-icon icon={icon} class="text-base"></iconify-icon>}
     <span class="relative z-10 text-sm font-medium tracking-wide">{label}</span>
 </a>
