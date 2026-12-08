@@ -100,7 +100,13 @@ const products = [
                             <h2 class="font-display text-xl font-medium text-stone-900 mt-1">{p.name}</h2>
                             <p class="text-xs text-stone-500 font-light leading-relaxed mt-2">{p.desc}</p>
                         </div>
-                        <ButtonPrimary label="Avise-me" icon="solar:bell-linear" />
+                        <button
+                            onclick={`openModal('${p.name}', '${p.img.src}')`}
+                            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-stone-900 text-white rounded-lg transition-all hover:-translate-y-1 text-sm font-medium tracking-wide"
+                        >
+                            <iconify-icon icon="solar:bell-linear" class="text-base"></iconify-icon>
+                            Avise-me
+                        </button>
                     </div>
                 </div>
             ))}
@@ -109,6 +115,98 @@ const products = [
     </main>
 
     <Footer />
+
+    <!-- MODAL AVISE-ME -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm hidden" onclick="closeModal(event)">
+        <div class="bg-black w-full max-w-3xl mx-4 grid grid-cols-1 md:grid-cols-2 relative overflow-hidden" style="max-height:90vh;">
+
+            <!-- Lado esquerdo: imagem + nome -->
+            <div class="relative hidden md:block bg-stone-950">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-contain opacity-90 p-6" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mb-2">Artools</span>
+                    <p id="modal-product-name-img" class="text-white leading-tight" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.75rem; font-weight:300;"></p>
+                </div>
+            </div>
+
+            <!-- Lado direito: formulário -->
+            <div class="p-10 flex flex-col gap-6 overflow-y-auto" style="max-height:90vh;">
+
+                <button onclick="closeModal()" class="absolute top-5 right-5 text-stone-600 hover:text-white transition-colors">
+                    <iconify-icon icon="solar:close-linear" class="text-xl"></iconify-icon>
+                </button>
+
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mb-4 block">Acesso Prioritário</span>
+                    <h2 class="text-white mb-1" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:2rem; font-weight:300; line-height:1.2;">
+                        Seja o primeiro<br>a saber
+                    </h2>
+                    <p id="modal-product-name" class="text-xs font-mono text-stone-500 mt-2"></p>
+                </div>
+
+                <p class="text-stone-400 text-xs font-light leading-relaxed">
+                    Peças de edição limitada. Clientes cadastrados recebem acesso exclusivo antes do lançamento oficial.
+                </p>
+
+                <form id="modal-form" onsubmit="handleSubmit(event)" class="flex flex-col gap-5">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-mono uppercase tracking-widest text-stone-500">Nome</label>
+                        <input type="text" placeholder="Seu nome" required
+                            class="bg-transparent border-b border-stone-700 focus:border-white text-white text-sm font-light py-2 outline-none placeholder-stone-600 transition-colors" />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-mono uppercase tracking-widest text-stone-500">E-mail</label>
+                        <input type="email" id="modal-email" placeholder="seu@email.com" required
+                            class="bg-transparent border-b border-stone-700 focus:border-white text-white text-sm font-light py-2 outline-none placeholder-stone-600 transition-colors" />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-mono uppercase tracking-widest text-stone-500">
+                            WhatsApp <span class="text-stone-600 normal-case">(opcional)</span>
+                        </label>
+                        <input type="tel" placeholder="+55 (00) 00000-0000"
+                            class="bg-transparent border-b border-stone-700 focus:border-white text-white text-sm font-light py-2 outline-none placeholder-stone-600 transition-colors" />
+                    </div>
+                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-stone-900 text-sm font-medium tracking-wide hover:bg-stone-100 transition-colors">
+                        <iconify-icon icon="solar:bell-linear" class="text-base"></iconify-icon>
+                        Garantir acesso prioritário
+                    </button>
+                </form>
+
+                <p id="modal-success" class="hidden text-center text-xs font-mono text-stone-400 leading-relaxed">
+                    ✦ Cadastro realizado.<br>Entraremos em contato em primeira mão.
+                </p>
+
+                <p class="text-[10px] font-mono text-stone-700 leading-relaxed">
+                    Suas informações são tratadas com total confidencialidade.<br>Sem spam, sem compartilhamento.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script is:inline>
+        function openModal(productName, imgSrc) {
+            document.getElementById('modal-product-name').textContent = productName;
+            document.getElementById('modal-product-name-img').textContent = productName;
+            document.getElementById('modal-img').src = imgSrc;
+            document.getElementById('modal-email').value = '';
+            document.getElementById('modal-success').classList.add('hidden');
+            document.getElementById('modal-form').style.display = 'flex';
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target !== document.getElementById('modal-overlay')) return;
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            document.getElementById('modal-form').style.display = 'none';
+            document.getElementById('modal-success').classList.remove('hidden');
+        }
+    </script>
 
 </body>
 </html>
