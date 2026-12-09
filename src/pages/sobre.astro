@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ButtonPrimary from '../components/ButtonPrimary.astro';
+import ModalAviseme from '../components/ModalAviseme.astro';
 
 import imgPro       from '../assets/products/precision_ceramic_white.png';
 import imgSignature from '../assets/products/brass_heritage_signature.png';
@@ -14,15 +15,15 @@ import imgCopper    from '../assets/products/bronze_artisan_special.png';
 import imgGhost     from '../assets/products/titanium_stealth_minimalist.png';
 
 const products = [
-    { serie: 'Precision Series', name: 'Precision Ceramic White',      desc: 'Cerâmica técnica com acabamento glacial. Uma raridade que redefine o branco.',       img: imgPro },
-    { serie: 'Signature Series', name: 'Brass Heritage Signature',     desc: 'Latão envelhecido com pátina única. Nenhuma caneta igual à outra.',                  img: imgSignature },
-    { serie: 'Carbon Series',    name: 'Carbon Fiber Speedliner',      desc: 'Fibra de carbono aeronáutica. Mais leve que o pensamento, mais forte que o aço.',    img: imgCarbon },
-    { serie: 'Obsidian Series',  name: 'Obsidian Matte Black',         desc: 'Acabamento obsidian matte. Absorve a luz, concentra a precisão.',                    img: imgObsidian },
-    { serie: 'Slate Series',     name: 'Minimalist Matte Slate',       desc: 'Ardósia fosca com acabamento suíço de 5 eixos. O minimalismo em estado puro.',       img: imgIvory },
-    { serie: 'Executive Series', name: 'Midnight Gold Executive',      desc: 'Ouro meia-noite sobre alumínio aeroespacial. Feita para quem toma decisões.',        img: imgNoir },
-    { serie: 'Lunar Series',     name: 'Lunar Silver Monolith',        desc: 'Liga de prata com tratamento criogênico. Fria ao toque, imbatível na escrita.',      img: imgAlpine },
-    { serie: 'Artisan Series',   name: 'Bronze Artisan Special',       desc: 'Bronze fundido artesanalmente. Cada exemplar carrega a marca única do seu criador.', img: imgCopper },
-    { serie: 'Stealth Series',   name: 'Titanium Stealth Minimalist',  desc: 'Titânio aeroespacial grau 5. Invisível ao olhar, inconfundível no traço.',           img: imgGhost },
+    { slug: 'precision-ceramic-white',     serie: 'Precision Series', name: 'Precision Ceramic White',     desc: 'Cerâmica técnica com acabamento glacial. Uma raridade que redefine o branco.',       img: imgPro },
+    { slug: 'brass-heritage-signature',    serie: 'Signature Series', name: 'Brass Heritage Signature',    desc: 'Latão envelhecido com pátina única. Nenhuma caneta igual à outra.',                  img: imgSignature },
+    { slug: 'carbon-fiber-speedliner',     serie: 'Carbon Series',    name: 'Carbon Fiber Speedliner',     desc: 'Fibra de carbono aeronáutica. Mais leve que o pensamento, mais forte que o aço.',    img: imgCarbon },
+    { slug: 'obsidian-matte-black',        serie: 'Obsidian Series',  name: 'Obsidian Matte Black',        desc: 'Acabamento obsidian matte. Absorve a luz, concentra a precisão.',                    img: imgObsidian },
+    { slug: 'minimalist-matte-slate',      serie: 'Slate Series',     name: 'Minimalist Matte Slate',      desc: 'Ardósia fosca com acabamento suíço de 5 eixos. O minimalismo em estado puro.',       img: imgIvory },
+    { slug: 'midnight-gold-executive',     serie: 'Executive Series', name: 'Midnight Gold Executive',     desc: 'Ouro meia-noite sobre alumínio aeroespacial. Feita para quem toma decisões.',        img: imgNoir },
+    { slug: 'lunar-silver-monolith',       serie: 'Lunar Series',     name: 'Lunar Silver Monolith',       desc: 'Liga de prata com tratamento criogênico. Fria ao toque, imbatível na escrita.',      img: imgAlpine },
+    { slug: 'bronze-artisan-special',      serie: 'Artisan Series',   name: 'Bronze Artisan Special',      desc: 'Bronze fundido artesanalmente. Cada exemplar carrega a marca única do seu criador.', img: imgCopper },
+    { slug: 'titanium-stealth-minimalist', serie: 'Stealth Series',   name: 'Titanium Stealth Minimalist', desc: 'Titânio aeroespacial grau 5. Invisível ao olhar, inconfundível no traço.',           img: imgGhost },
 ];
 ---
 
@@ -91,9 +92,9 @@ const products = [
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-stone-300">
             {products.map((p) => (
                 <div class="bg-[#EAEAE5] flex flex-col group">
-                    <div class="aspect-[4/3] overflow-hidden bg-stone-200">
+                    <a href={`/produto/${p.slug}`} class="aspect-[4/3] overflow-hidden bg-stone-200 block cursor-pointer">
                         <img src={p.img.src} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                    </div>
+                    </a>
                     <div class="p-6 flex flex-col gap-4">
                         <div>
                             <span class="text-xs font-mono uppercase tracking-widest text-stone-400">{p.serie}</span>
@@ -116,97 +117,7 @@ const products = [
 
     <Footer />
 
-    <!-- MODAL AVISE-ME -->
-    <div id="modal-overlay" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm hidden" onclick="closeModal(event)">
-        <div class="w-full max-w-3xl mx-4 grid grid-cols-1 md:grid-cols-2 relative overflow-hidden" style="max-height:90vh;">
-
-            <!-- Lado esquerdo: imagem + nome -->
-            <div class="relative hidden md:block">
-                <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
-                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 mb-2">Artools</span>
-                    <p id="modal-product-name-img" class="text-white leading-tight" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.75rem; font-weight:300;"></p>
-                </div>
-            </div>
-
-            <!-- Lado direito: formulário -->
-            <div class="p-10 flex flex-col gap-6 overflow-y-auto bg-white" style="max-height:90vh;">
-
-                <button onclick="closeModal()" class="absolute top-5 right-5 text-stone-400 hover:text-stone-900 transition-colors">
-                    <iconify-icon icon="solar:close-linear" class="text-xl"></iconify-icon>
-                </button>
-
-                <div>
-                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mb-4 block">Acesso Prioritário</span>
-                    <h2 class="text-stone-900 mb-1" style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:2rem; font-weight:300; line-height:1.2;">
-                        Seja o primeiro<br>a saber
-                    </h2>
-                    <p id="modal-product-name" class="text-xs font-mono text-stone-400 mt-2"></p>
-                </div>
-
-                <p class="text-stone-500 text-xs font-light leading-relaxed">
-                    Peças de edição limitada. Clientes cadastrados recebem acesso exclusivo antes do lançamento oficial.
-                </p>
-
-                <form id="modal-form" onsubmit="handleSubmit(event)" class="flex flex-col gap-5">
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-mono uppercase tracking-widest text-stone-400">Nome</label>
-                        <input type="text" placeholder="Seu nome" required
-                            class="bg-transparent border-b border-stone-300 focus:border-stone-900 text-stone-900 text-sm font-light py-2 outline-none placeholder-stone-300 transition-colors" />
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-mono uppercase tracking-widest text-stone-400">E-mail</label>
-                        <input type="email" id="modal-email" placeholder="seu@email.com" required
-                            class="bg-transparent border-b border-stone-300 focus:border-stone-900 text-stone-900 text-sm font-light py-2 outline-none placeholder-stone-300 transition-colors" />
-                    </div>
-                    <div class="flex flex-col gap-1">
-                        <label class="text-xs font-mono uppercase tracking-widest text-stone-400">
-                            WhatsApp <span class="text-stone-300 normal-case">(opcional)</span>
-                        </label>
-                        <input type="tel" placeholder="+55 (00) 00000-0000"
-                            class="bg-transparent border-b border-stone-300 focus:border-stone-900 text-stone-900 text-sm font-light py-2 outline-none placeholder-stone-300 transition-colors" />
-                    </div>
-                    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-stone-900 text-white text-sm font-medium tracking-wide hover:bg-stone-800 transition-colors">
-                        <iconify-icon icon="solar:bell-linear" class="text-base"></iconify-icon>
-                        Garantir acesso prioritário
-                    </button>
-                </form>
-
-                <p id="modal-success" class="hidden text-center text-xs font-mono text-stone-500 leading-relaxed">
-                    ✦ Cadastro realizado.<br>Entraremos em contato em primeira mão.
-                </p>
-
-                <p class="text-[10px] font-mono text-stone-500 leading-relaxed">
-                    Suas informações são tratadas com total confidencialidade.<br>Sem spam, sem compartilhamento.
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <script is:inline>
-        function openModal(productName, imgSrc) {
-            document.getElementById('modal-product-name').textContent = productName;
-            document.getElementById('modal-product-name-img').textContent = productName;
-            document.getElementById('modal-img').src = imgSrc;
-            document.getElementById('modal-email').value = '';
-            document.getElementById('modal-success').classList.add('hidden');
-            document.getElementById('modal-form').style.display = 'flex';
-            document.getElementById('modal-overlay').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(event) {
-            if (event && event.target !== document.getElementById('modal-overlay')) return;
-            document.getElementById('modal-overlay').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        function handleSubmit(event) {
-            event.preventDefault();
-            document.getElementById('modal-form').style.display = 'none';
-            document.getElementById('modal-success').classList.remove('hidden');
-        }
-    </script>
+    <ModalAviseme />
 
 </body>
 </html>

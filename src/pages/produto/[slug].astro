@@ -1,0 +1,180 @@
+---
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ModalAviseme from '../../components/ModalAviseme.astro';
+
+import imgPro       from '../../assets/products/precision_ceramic_white.png';
+import imgSignature from '../../assets/products/brass_heritage_signature.png';
+import imgCarbon    from '../../assets/products/carbon_fiber_speedliner.png';
+import imgObsidian  from '../../assets/products/obsidian_matte_black.webp';
+import imgIvory     from '../../assets/products/minimalist_matte_slate.png';
+import imgNoir      from '../../assets/products/midnight_gold_executive.png';
+import imgAlpine    from '../../assets/products/lunar_silver_monolith.webp';
+import imgCopper    from '../../assets/products/bronze_artisan_special.png';
+import imgGhost     from '../../assets/products/titanium_stealth_minimalist.png';
+
+// getStaticPaths roda em contexto separado — dados definidos aqui, props retornados por slug
+export function getStaticPaths() {
+    const productsData = [
+        { slug: 'precision-ceramic-white',     serie: 'Precision Series', name: 'Precision Ceramic White',     material: 'Cerâmica técnica de alta pureza',      peso: '14 g', comprimento: '142 mm', ponta: '0,3 mm', fabricacao: 'Suíça · CNC 5 eixos',         desc: 'Uma caneta que nasce da obsessão pela forma perfeita. O corpo em cerâmica técnica oferece leveza surpreendente e um acabamento glacial que convida ao toque — e nunca decepciona no traço.' },
+        { slug: 'brass-heritage-signature',    serie: 'Signature Series', name: 'Brass Heritage Signature',    material: 'Latão envelhecido',                    peso: '19 g', comprimento: '145 mm', ponta: '0,5 mm', fabricacao: 'Artesanal · Suíça',           desc: 'Latão envelhecido com pátina única. Cada exemplar desenvolve uma personalidade própria com o uso — uma caneta que envelhece com elegância, como tudo que é verdadeiramente luxuoso.' },
+        { slug: 'carbon-fiber-speedliner',     serie: 'Carbon Series',    name: 'Carbon Fiber Speedliner',     material: 'Fibra de carbono aeronáutica',          peso: '9 g',  comprimento: '140 mm', ponta: '0,3 mm', fabricacao: 'Suíça · CNC 5 eixos',         desc: 'Fibra de carbono aeronáutica. Mais leve que o pensamento, mais forte que o aço. Desenvolvida para quem não aceita compromissos entre leveza e durabilidade.' },
+        { slug: 'obsidian-matte-black',        serie: 'Obsidian Series',  name: 'Obsidian Matte Black',        material: 'Aço Inoxidável 316L',                  peso: '18 g', comprimento: '143 mm', ponta: '0,7 mm', fabricacao: 'Suíça · Acabamento matte',    desc: 'Acabamento obsidian matte que absorve a luz e concentra a precisão. Uma presença silenciosa na mesa, inconfundível na escrita.' },
+        { slug: 'minimalist-matte-slate',      serie: 'Slate Series',     name: 'Minimalist Matte Slate',      material: 'Alumínio anodizado',                   peso: '12 g', comprimento: '141 mm', ponta: '0,5 mm', fabricacao: 'Suíça · CNC 5 eixos',         desc: 'Ardósia fosca com acabamento suíço de 5 eixos. O minimalismo em estado puro — uma caneta que desaparece na mão e aparece no papel.' },
+        { slug: 'midnight-gold-executive',     serie: 'Executive Series', name: 'Midnight Gold Executive',     material: 'Alumínio aeroespacial banhado',        peso: '16 g', comprimento: '146 mm', ponta: '0,5 mm', fabricacao: 'Suíça · Banho PVD',           desc: 'Ouro meia-noite sobre alumínio aeroespacial. Feita para quem toma decisões e assina com autoridade.' },
+        { slug: 'lunar-silver-monolith',       serie: 'Lunar Series',     name: 'Lunar Silver Monolith',       material: 'Liga de prata tratada criogenicamente', peso: '15 g', comprimento: '144 mm', ponta: '0,3 mm', fabricacao: 'Suíça · Tratamento criogênico', desc: 'Liga de prata com tratamento criogênico. Fria ao toque, imbatível na escrita. Uma caneta que parece vinda de outro tempo.' },
+        { slug: 'bronze-artisan-special',      serie: 'Artisan Series',   name: 'Bronze Artisan Special',      material: 'Bronze fundido artesanalmente',        peso: '22 g', comprimento: '143 mm', ponta: '0,7 mm', fabricacao: 'Artesanal · Portugal',        desc: 'Bronze fundido artesanalmente. Cada exemplar carrega a marca única do seu criador — imperfeições que são, na verdade, a assinatura do artesão.' },
+        { slug: 'titanium-stealth-minimalist', serie: 'Stealth Series',   name: 'Titanium Stealth Minimalist', material: 'Titânio aeroespacial grau 5',          peso: '11 g', comprimento: '142 mm', ponta: '0,3 mm', fabricacao: 'Suíça · CNC 5 eixos',         desc: 'Titânio aeroespacial grau 5. Invisível ao olhar, inconfundível no traço. A caneta mais resistente da coleção, com a leveza do impossível.' },
+    ];
+    return productsData.map(p => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+// Mapa slug → imagem importada (acessível no contexto do componente)
+const imageMap: Record<string, { src: string }> = {
+    'precision-ceramic-white':     imgPro,
+    'brass-heritage-signature':    imgSignature,
+    'carbon-fiber-speedliner':     imgCarbon,
+    'obsidian-matte-black':        imgObsidian,
+    'minimalist-matte-slate':      imgIvory,
+    'midnight-gold-executive':     imgNoir,
+    'lunar-silver-monolith':       imgAlpine,
+    'bronze-artisan-special':      imgCopper,
+    'titanium-stealth-minimalist': imgGhost,
+};
+
+interface Props {
+    product: {
+        slug: string; serie: string; name: string;
+        material: string; peso: string; comprimento: string;
+        ponta: string; fabricacao: string; desc: string;
+    };
+}
+
+const { product } = Astro.props;
+const img = imageMap[product.slug];
+---
+
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{product.name} | Artools</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+
+    <script is:inline>
+        tailwind = { config: {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4',
+                            300: '#d6d3d1', 400: '#a8a29e', 500: '#78716c',
+                            600: '#57534e', 700: '#44403c', 800: '#292524',
+                            900: '#1c1917',
+                        },
+                    },
+                }
+            }
+        } };
+    </script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #EAEAE5;
+            color: #1C1917;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <Header />
+
+    <main class="max-w-[1440px] mx-auto px-6 md:px-24 pt-32 pb-24">
+
+        <a href="/sobre" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-stone-400 hover:text-stone-900 transition-colors mb-16">
+            <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+            Catálogo
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+            <!-- Imagem -->
+            <div class="bg-stone-100 aspect-square overflow-hidden">
+                <img src={img.src} alt={product.name} class="w-full h-full object-cover" />
+            </div>
+
+            <!-- Informações -->
+            <div class="flex flex-col gap-10 lg:pt-8">
+
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-400 mb-3 block">{product.serie}</span>
+                    <h1 class="font-display text-4xl md:text-5xl font-medium tracking-tight text-stone-900 leading-tight mb-4">
+                        {product.name}
+                    </h1>
+                    <p class="text-stone-500 font-light leading-relaxed text-lg max-w-md">
+                        {product.desc}
+                    </p>
+                </div>
+
+                <!-- Especificações -->
+                <div class="border-t border-stone-300 pt-8 space-y-4">
+                    <div class="flex items-center gap-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 w-32 shrink-0">Material</span>
+                        <span class="text-sm text-stone-700 font-light">{product.material}</span>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 w-32 shrink-0">Peso</span>
+                        <span class="text-sm text-stone-700 font-light">{product.peso}</span>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 w-32 shrink-0">Comprimento</span>
+                        <span class="text-sm text-stone-700 font-light">{product.comprimento}</span>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 w-32 shrink-0">Ponta</span>
+                        <span class="text-sm text-stone-700 font-light">{product.ponta}</span>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 w-32 shrink-0">Fabricação</span>
+                        <span class="text-sm text-stone-700 font-light">{product.fabricacao}</span>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="border-t border-stone-300 pt-8">
+                    <p class="text-xs font-mono uppercase tracking-widest text-stone-400 mb-6">
+                        Produto em breve — cadastre-se para ser o primeiro a saber
+                    </p>
+                    <button
+                        onclick={`openModal('${product.name}', '${img.src}')`}
+                        class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-stone-900 text-white rounded-lg text-sm font-medium tracking-wide hover:-translate-y-1 transition-all"
+                    >
+                        <iconify-icon icon="solar:bell-linear" class="text-base"></iconify-icon>
+                        Avise-me
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <Footer />
+    <ModalAviseme />
+
+</body>
+</html>

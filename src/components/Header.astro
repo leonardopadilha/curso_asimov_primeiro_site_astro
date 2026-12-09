@@ -1,4 +1,7 @@
 ---
+const { pathname } = Astro.url;
+const isHome    = pathname === '/';
+const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto');
 ---
 
 <header class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
@@ -6,24 +9,25 @@
     <div class="max-w-[1440px] mx-auto px-6 py-4 relative flex justify-between items-center">
 
         <!-- Logo -->
-        <div class="flex items-center gap-2 group cursor-pointer">
-            <div class="w-8 h-8 bg-stone-900 text-white flex items-center justify-center rounded-sm transition-transform group-hover:rotate-90 duration-500">
-                <iconify-icon icon="solar:pen-new-square-bold-duotone" class="text-xl"></iconify-icon>
-            </div>
-            <span class="font-display font-medium tracking-tight text-lg">ARTOOLS<span class="text-stone-400">.PRO</span></span>
-        </div>
+        <a href="/" class="flex items-center gap-1.5">
+            <iconify-icon icon="solar:pen-new-square-bold-duotone" class="text-lg text-stone-900"></iconify-icon>
+            <span class="font-mono text-sm tracking-widest text-stone-900">ARTOOLS</span>
+        </a>
 
         <!-- Nav Links -->
         <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-stone-500">
-            <a href="#" class="hover:text-stone-900 transition-colors">Design</a>
-            <a href="#" class="hover:text-stone-900 transition-colors">Technology</a>
-            <a href="#" class="hover:text-stone-900 transition-colors">Specs</a>
+            <a href="/"
+               class={`transition-colors ${isHome ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}>
+                Início
+            </a>
+            <a href="/sobre"
+               class={`transition-colors ${isCatalog ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}>
+                Catálogo
+            </a>
         </nav>
 
         <!-- Actions -->
         <div class="flex items-center gap-4">
-            <iconify-icon icon="solar:bag-linear" class="text-xl cursor-pointer hover:text-stone-500 transition-colors"></iconify-icon>
-            <div class="hidden md:block w-px h-4 bg-stone-300"></div>
             <iconify-icon icon="solar:hamburger-menu-linear" class="text-xl cursor-pointer md:hidden hover:text-stone-500 transition-colors"></iconify-icon>
         </div>
 
