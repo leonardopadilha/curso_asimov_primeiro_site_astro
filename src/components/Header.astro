@@ -14,7 +14,7 @@ const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto
             <span class="font-mono text-sm tracking-widest text-stone-900">ARTOOLS</span>
         </a>
 
-        <!-- Nav Links -->
+        <!-- Nav Links — desktop -->
         <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-stone-500">
             <a href="/"
                class={`transition-colors ${isHome ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}>
@@ -26,10 +26,45 @@ const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto
             </a>
         </nav>
 
-        <!-- Actions -->
-        <div class="flex items-center gap-4">
-            <iconify-icon icon="solar:hamburger-menu-linear" class="text-xl cursor-pointer md:hidden hover:text-stone-500 transition-colors"></iconify-icon>
-        </div>
+        <!-- Hamburger — mobile -->
+        <button id="menu-toggle" class="md:hidden text-stone-900 focus:outline-none" aria-label="Abrir menu">
+            <iconify-icon id="menu-icon" icon="solar:hamburger-menu-linear" class="text-xl"></iconify-icon>
+        </button>
 
     </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-stone-200/50">
+        <nav class="flex flex-col px-6 py-6 gap-6 text-xs font-mono uppercase tracking-widest text-stone-500">
+            <a href="/"
+               class={`transition-colors ${isHome ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}
+               onclick="closeMobileMenu()">
+                Início
+            </a>
+            <a href="/sobre"
+               class={`transition-colors ${isCatalog ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}
+               onclick="closeMobileMenu()">
+                Catálogo
+            </a>
+        </nav>
+    </div>
 </header>
+
+<script is:inline>
+    const toggle   = document.getElementById('menu-toggle');
+    const menu     = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let   open     = false;
+
+    toggle.addEventListener('click', () => {
+        open = !open;
+        menu.classList.toggle('hidden', !open);
+        menuIcon.setAttribute('icon', open ? 'solar:close-linear' : 'solar:hamburger-menu-linear');
+    });
+
+    function closeMobileMenu() {
+        open = false;
+        menu.classList.add('hidden');
+        menuIcon.setAttribute('icon', 'solar:hamburger-menu-linear');
+    }
+</script>
