@@ -2,6 +2,7 @@
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ModalAviseme from '../../components/ModalAviseme.astro';
+import { ClientRouter } from 'astro:transitions';
 
 import imgPro       from '../../assets/products/precision_ceramic_white.png';
 import imgSignature from '../../assets/products/brass_heritage_signature.png';
@@ -60,6 +61,7 @@ const img = imageMap[product.slug];
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{product.name} | Artools</title>
+    <ClientRouter />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +103,7 @@ const img = imageMap[product.slug];
 
 <body class="min-h-screen">
 
-    <Header />
+    <Header transition:persist />
 
     <main class="max-w-[1440px] mx-auto px-6 md:px-24 pt-32 pb-24">
 
