@@ -14,7 +14,9 @@ import { ClientRouter } from 'astro:transitions';
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>A Caneta Mais Tecnológica do Mundo | Precision Series</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <title>A Caneta Mais Tecnológica do Mundo | Artools Precision Series</title>
+    <meta name="description" content="Artools Precision Series — canetas de alta tecnologia com cerâmica técnica, titânio aeroespacial e acabamento suíço. Precisão e design em cada traço." />
 
     <ClientRouter />
 
@@ -271,10 +273,6 @@ import { ClientRouter } from 'astro:transitions';
                 </div>
             </div>
 
-            <div class="absolute right-8 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center gap-8 z-30 mix-blend-difference text-stone-400">
-                <div class="text-xs font-mono">01</div>
-                <div class="w-px h-12 bg-stone-300"></div>
-            </div>
 
             <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 opacity-60 pointer-events-none">
                 <span class="text-[10px] font-mono uppercase tracking-widest text-stone-500">Scroll to Control</span>
@@ -502,7 +500,10 @@ import { ClientRouter } from 'astro:transitions';
     <script is:inline>
         gsap.registerPlugin(ScrollTrigger);
 
-        document.addEventListener("DOMContentLoaded", () => {
+        function initHero() {
+            // Limpa ScrollTriggers anteriores para evitar duplicatas na navegação SPA
+            ScrollTrigger.getAll().forEach(st => st.kill());
+
             const canvas = document.getElementById("hero-canvas");
             const context = canvas.getContext("2d");
 
@@ -584,7 +585,11 @@ import { ClientRouter } from 'astro:transitions';
                     onUpdate: () => { requestAnimationFrame(render); }
                 }
             });
-        });
+        }
+
+        // Dispara no carregamento inicial e em cada navegação do ClientRouter
+        document.addEventListener("DOMContentLoaded", initHero);
+        document.addEventListener("astro:page-load", initHero);
 
         const styleSheet = document.createElement("style");
         styleSheet.innerText = `
