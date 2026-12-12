@@ -18,8 +18,8 @@ const {
 // Resolve o src independente de ser string ou ImageMetadata
 const imageSrc = typeof image === 'string' ? image : image.src;
 
-// URL absoluta para Open Graph (exige domínio completo)
-const imageURL = new URL(imageSrc, Astro.url).href;
+// URL absoluta para Open Graph — usa Astro.site (definido em astro.config.mjs)
+const imageURL = new URL(imageSrc, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>

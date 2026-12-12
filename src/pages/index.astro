@@ -11,7 +11,7 @@ import ogImage from '../assets/products/brass_heritage_signature.png';
 const pageTitle       = 'A Caneta Mais Tecnológica do Mundo | Artools Precision Series';
 const pageDescription = 'Artools Precision Series — canetas de alta tecnologia com cerâmica técnica, titânio aeroespacial e acabamento suíço. Precisão e design em cada traço.';
 const pageURL         = Astro.url.href;
-const pageImage       = new URL(ogImage.src, Astro.url).href;
+const pageImage       = new URL(ogImage.src, Astro.site ?? Astro.url).href;
 ---
 
 <!DOCTYPE html>
