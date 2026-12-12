@@ -1,15 +1,25 @@
 ---
+import defaultImage from '../assets/products/brass_heritage_signature.png';
+
 interface Props {
     title?: string;
     description?: string;
     canonicalURL?: string;
+    image?: string | { src: string };
 }
 
 const {
-    title       = 'Artools — A Caneta Mais Tecnológica do Mundo',
-    description = 'Artools fabrica canetas de precisão com materiais raros e acabamento suíço. Descubra a coleção Precision Series.',
+    title        = 'Artools — A Caneta Mais Tecnológica do Mundo',
+    description  = 'Artools fabrica canetas de precisão com materiais raros e acabamento suíço. Descubra a coleção Precision Series.',
     canonicalURL = Astro.url.href,
+    image        = defaultImage,
 } = Astro.props;
+
+// Resolve o src independente de ser string ou ImageMetadata
+const imageSrc = typeof image === 'string' ? image : image.src;
+
+// URL absoluta para Open Graph (exige domínio completo)
+const imageURL = new URL(imageSrc, Astro.url).href;
 ---
 
 <!doctype html>
@@ -22,8 +32,20 @@ const {
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalURL} />
-
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+        <!-- Open Graph -->
+        <meta property="og:type"        content="website" />
+        <meta property="og:url"         content={canonicalURL} />
+        <meta property="og:title"       content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image"       content={imageURL} />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card"        content="summary_large_image" />
+        <meta name="twitter:title"       content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image"       content={imageURL} />
 
         <slot name="head" />
     </head>
