@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ButtonPrimary from '../components/ButtonPrimary.astro';
 import ModalAviseme from '../components/ModalAviseme.astro';
+import { Image } from 'astro:assets';
 import imgPro       from '../assets/products/precision_ceramic_white.png';
 import imgSignature from '../assets/products/brass_heritage_signature.png';
 import imgCarbon    from '../assets/products/carbon_fiber_speedliner.png';
@@ -53,7 +54,7 @@ const products = [
             {products.map((p) => (
                 <div class="bg-[#EAEAE5] flex flex-col group">
                     <a href={`/produtos/${p.slug}`} class="aspect-[4/3] overflow-hidden bg-stone-200 block cursor-pointer">
-                        <img src={p.img.src} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <Image src={p.img} alt={p.name} width={800} quality={85} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                     </a>
                     <div class="p-6 flex flex-col gap-4">
                         <div>

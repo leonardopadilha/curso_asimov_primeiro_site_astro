@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ModalAviseme from '../../components/ModalAviseme.astro';
+import { Image } from 'astro:assets';
 import imgPro       from '../../assets/products/precision_ceramic_white.png';
 import imgSignature from '../../assets/products/brass_heritage_signature.png';
 import imgCarbon    from '../../assets/products/carbon_fiber_speedliner.png';
@@ -73,7 +74,7 @@ const img = imageMap[product.slug];
 
             <!-- Imagem -->
             <div class="bg-stone-100 aspect-square overflow-hidden">
-                <img src={img.src} alt={product.name} class="w-full h-full object-cover" />
+                <Image src={img} alt={product.name} width={900} quality={85} loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
             </div>
 
             <!-- Informações -->
