@@ -1,0 +1,10 @@
+# robots.txt — Artools
+# https://artools2.vercel.app
+
+User-agent: *
+Allow: /
+
+# Bloqueia pasta de assets internos do site antigo
+Disallow: /siteAntigo/
+
+Sitemap: https://artools2.vercel.app/sitemap-index.xml

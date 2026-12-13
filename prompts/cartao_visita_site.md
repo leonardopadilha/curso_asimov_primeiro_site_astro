@@ -47,3 +47,11 @@ Renomeie as URLs e arquivos de rotas do projeto ArtTools para nomes legíveis e 
 3. Mude a página de detalhes como rota dinâmica 'src/pages/produtos/[slug].astro
 
 Atualize também todos os links 'href' no Header, Footer e botões do site para apontar para essas novas URLs.
+
+-------
+
+Gere o nosso sitemap
+
+-------
+
+Gere o nosso robots.txt
