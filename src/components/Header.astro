@@ -1,7 +1,7 @@
 ---
 const { pathname } = Astro.url;
 const isHome    = pathname === '/';
-const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto');
+const isCatalog = pathname.startsWith('/catalogo') || pathname.startsWith('/produtos');
 ---
 
 <header class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
@@ -20,7 +20,7 @@ const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto
                class={`transition-colors ${isHome ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}>
                 Início
             </a>
-            <a href="/sobre"
+            <a href="/catalogo"
                class={`transition-colors ${isCatalog ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}>
                 Catálogo
             </a>
@@ -41,7 +41,7 @@ const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto
                onclick="closeMobileMenu()">
                 Início
             </a>
-            <a href="/sobre"
+            <a href="/catalogo"
                class={`transition-colors ${isCatalog ? 'text-stone-900 underline underline-offset-4 decoration-stone-900' : 'hover:text-stone-900'}`}
                onclick="closeMobileMenu()">
                 Catálogo
