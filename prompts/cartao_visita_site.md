@@ -27,3 +27,23 @@ index.astro: Foto da caneta ArtTools em destaque (/images/og-hero.jpg).
 modelos.astro: A caneta {image}.
 
 produto.astro: Foto em detalhe da caneta {imagem da caneta específica do detalhe}"
+
+-------
+
+Revise a hierarquia de títulos H1, H2 e H3 nas páginas selecionadas para a caneta ArtTools:
+
+1. Garanta apenas UM <h1> por página, contendo o assunto principal.
+2. Use <h2> para as seções principais da página.
+3. Use <h3> para os subitens e cards dentro das seções.
+4. Não pule níveis de títulos e não altere o visual do site (mantenha as classes CSS existentes).
+
+
+-------
+
+Renomeie as URLs e arquivos de rotas do projeto ArtTools para nomes legíveis e amigáveis (slugs de SEO):
+
+1. Mantenha a Home em 'src/pages/index.astro' (URL '/')
+2. Mude o catálogo para 'src/pages/catalogo.astro' (URL '/catalogo')
+3. Mude a página de detalhes como rota dinâmica 'src/pages/produtos/[slug].astro
+
+Atualize também todos os links 'href' no Header, Footer e botões do site para apontar para essas novas URLs.
