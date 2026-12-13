@@ -51,20 +51,35 @@ const isCatalog = pathname.startsWith('/sobre') || pathname.startsWith('/produto
 </header>
 
 <script is:inline>
-    const toggle   = document.getElementById('menu-toggle');
-    const menu     = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-    let   open     = false;
+    function initMobileMenu() {
+        const toggle   = document.getElementById('menu-toggle');
+        const menu     = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
 
-    toggle.addEventListener('click', () => {
-        open = !open;
-        menu.classList.toggle('hidden', !open);
-        menuIcon.setAttribute('icon', open ? 'solar:close-linear' : 'solar:hamburger-menu-linear');
-    });
+        // Com transition:persist o header permanece no DOM — evita listeners duplicados
+        if (!toggle || toggle.dataset.menuInit === 'true') return;
+        toggle.dataset.menuInit = 'true';
 
-    function closeMobileMenu() {
-        open = false;
-        menu.classList.add('hidden');
-        menuIcon.setAttribute('icon', 'solar:hamburger-menu-linear');
+        let open = false;
+
+        const closeMenu = () => {
+            open = false;
+            menu.classList.add('hidden');
+            menuIcon.setAttribute('icon', 'solar:hamburger-menu-linear');
+        };
+
+        toggle.addEventListener('click', () => {
+            open = !open;
+            menu.classList.toggle('hidden', !open);
+            menuIcon.setAttribute('icon', open ? 'solar:close-linear' : 'solar:hamburger-menu-linear');
+        });
+
+        // Fecha o menu automaticamente ao trocar de página
+        document.addEventListener('astro:before-swap', closeMenu);
+
+        window.closeMobileMenu = closeMenu;
     }
+
+    document.addEventListener('DOMContentLoaded', initMobileMenu);
+    document.addEventListener('astro:page-load', initMobileMenu);
 </script>
